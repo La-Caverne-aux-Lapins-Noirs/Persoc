@@ -76,11 +76,25 @@ try
     $nextActivity = 0;
     $nextIntruders = 0;
     $nextDeadlist = 0;
+    $nextHealth = 0;
 
     while (!persoc_should_stop())
     {
         persoc_pump_signals();
         $now = time();
+
+        if ($now >= $nextHealth)
+        {
+            $nextHealth = $now + max(15, (int)($Configuration["Intervals"]["Health"] ?? 60));
+            try
+            {
+                persoc_report_health();
+            }
+            catch (Throwable $e)
+            {
+                persoc_log("monitoring: ".$e->getMessage());
+            }
+        }
 
         if ($deadlistEvery > 0 && $now >= $nextDeadlist)
         {

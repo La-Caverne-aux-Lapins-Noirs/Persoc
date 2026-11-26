@@ -141,11 +141,13 @@ function load_configuration(string $conf_file = ""): array
     if (!isset($conf["Intervals"]["Activity"]))  $conf["Intervals"]["Activity"] = 5;
     if (!isset($conf["Intervals"]["Intruders"])) $conf["Intervals"]["Intruders"] = 5;
     if (!isset($conf["Intervals"]["Deadlist"]))  $conf["Intervals"]["Deadlist"] = 0;
+    if (!isset($conf["Intervals"]["Health"]))    $conf["Intervals"]["Health"] = 60;
 
     $conf["Intervals"]["Tick"]      = max(1, (int)$conf["Intervals"]["Tick"]);
     $conf["Intervals"]["Activity"]  = max(1, (int)$conf["Intervals"]["Activity"]);
     $conf["Intervals"]["Intruders"] = max(1, (int)$conf["Intervals"]["Intruders"]);
     $conf["Intervals"]["Deadlist"]  = max(0, (int)$conf["Intervals"]["Deadlist"]);
+    $conf["Intervals"]["Health"]    = max(15, min(120, (int)$conf["Intervals"]["Health"]));
 
     // Optional: refined activity scoring. These values are also guarded at
     // runtime in log_activity.php so old configurations remain valid.

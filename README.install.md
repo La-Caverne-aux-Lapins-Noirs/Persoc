@@ -215,3 +215,12 @@ Do not enable exam mode on a real classroom until the following have been manual
 - the Distrans answer to `is_exam` is correct;
 - the expected graphical accounts are listed by `loginctl`;
 - the firewall rules created by `firewall_exam(true)` match expectations.
+
+## Hardware monitoring
+
+Persoc sends a dedicated `report_health` packet to Distrans every 60 seconds,
+including CPU counters, available RAM, local disks, uptime and Linux temperature
+sensors. `Intervals.Health` defaults to 60 even with an older configuration.
+The SSH round trip of the preceding report is included when known. Update
+Distrans for this optional command; activity packets remain independent.
+No additional sensor utility or permission is required for readable procfs/sysfs.

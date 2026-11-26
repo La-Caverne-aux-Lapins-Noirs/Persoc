@@ -63,7 +63,7 @@ assert_eq($conf["Deadlist"], "/etc/persoc/deadlist.csv", "Deadlist default misma
 assert_eq($conf["DNS"]["Enabled"], true, "DNS guard default should be enabled");
 assert_eq($conf["DNS"]["Port"], 53535, "DNS guard port default");
 assert_eq($conf["LogFile"], "/var/log/persoc/persoc.log", "LogFile default mismatch");
-assert_eq($conf["Intervals"], ["Tick" => 1, "Activity" => 7, "Intruders" => 8, "Deadlist" => 9], "Intervals mismatch");
+assert_eq($conf["Intervals"], ["Tick" => 1, "Activity" => 7, "Intruders" => 8, "Deadlist" => 9, "Health" => 60], "Intervals mismatch");
 assert_eq($conf["IP"], "192.168.1.50", "IP mismatch");
 assert_eq($conf["Mac"], "aa:bb:cc:dd:ee:ff", "Mac mismatch");
 
